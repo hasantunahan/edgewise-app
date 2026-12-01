@@ -21,7 +21,7 @@
   <main class="doc">
     <a class="lang" href="tr/privacy.html">Türkçe</a>
     <h1>Edgewise Privacy Policy</h1>
-<p>Effective: 30 November 2026</p>
+<p>Effective: 1 December 2026</p>
 <p>Edgewise is a to-do list and work log for the Mac, made by Hasan Tunahan Ak ("we"). This policy explains what Edgewise does with your information. The short version: <strong>your tasks and work log stay on your Mac. We don't run accounts, servers that store your data, analytics, advertising or tracking.</strong></p>
 <h2>What Edgewise stores, and where</h2>
 <ul>
@@ -39,13 +39,20 @@
 <li><strong>Notion.</strong> When you connect Notion, Edgewise reads and writes pages in the work log database you share with it, to import old days and send new ones. If you connect with the "Connect Notion" button, our sign-in helper only swaps Notion's one-time code for an access token and passes it back to your Mac; it doesn't keep the code, the token or your pages.</li>
 </ul>
 <h2>AI summaries</h2>
-<p>Work log summaries and reports are written by AI tools <strong>you have installed and signed in to yourself</strong> (such as Claude Code, Codex or Antigravity). When you ask for a summary, and only then:</p>
+<p>Work log summaries, reports, folder summaries and tasks found in text are written by an AI <strong>you choose each time</strong>, in one of three ways:</p>
 <ul>
-<li>Edgewise reads those tools' own session logs on your Mac for the day you picked, or the work log pages for a report.</li>
-<li>It sends a short digest of that text to the AI tool you chose, which runs under <strong>your</strong> account. The tool's provider (for example Anthropic, OpenAI or Google) processes it under their terms and privacy policy.</li>
-<li>Edgewise itself doesn't send this text anywhere else and doesn't keep the AI's answer apart from what you save in your work log.</li>
+<li><strong>AI tools on your Mac</strong> that you installed and signed in to yourself (Claude Code, Codex or Antigravity). They run under your own subscription. (Not in the Mac App Store version.)</li>
+<li><strong>Your own API key</strong> for Claude (Anthropic), OpenAI or Gemini (Google). The key is kept in your Mac's keychain, and requests go straight from your Mac to that provider, billed to your account with them.</li>
+<li><strong>Your browser:</strong> Edgewise copies the request to your clipboard and opens Claude, ChatGPT or Gemini. You paste it there yourself, under your own account, and paste the answer back into Edgewise.</li>
 </ul>
-<p>You choose the tool every time; nothing is sent without your action.</p>
+<p>When you ask for a summary, and only then:</p>
+<ul>
+<li>Edgewise reads the AI tools' own session logs on your Mac for the day you picked, the work log pages for a report, or the files in a folder you pick for a folder summary (Word, PowerPoint, Excel, PDF and text files; it only reads them and never changes them). In the Mac App Store version, Edgewise can only read the folders these tools keep their history in (.claude, .codex and .gemini in your home folder), and only reads them.</li>
+<li>For folder summaries it remembers, on your Mac, the last few folders you picked, so you can open them again. You can clear that list.</li>
+<li>It sends that text, shortened where needed, to the AI you chose. The provider (for example Anthropic, OpenAI or Google) processes it under their terms and privacy policy.</li>
+<li>Edgewise itself doesn't send this text anywhere else and doesn't keep the AI's answer apart from what you save.</li>
+</ul>
+<p>Nothing is sent without your action.</p>
 <h2>Other permissions</h2>
 <ul>
 <li><strong>Notifications</strong> remind you at a task's reminder time. They are scheduled on your Mac.</li>
