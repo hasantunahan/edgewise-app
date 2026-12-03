@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sign in · Edgewise</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; min-height: 100vh;
+         display: grid; place-items: center; background: Canvas; color: CanvasText; }
+  main { width: min(360px, 90vw); text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { color: GrayText; font-size: 15px; line-height: 1.45; margin: 0 0 22px; }
+  .apple { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px;
+           border: 0; border-radius: 8px; background: #000; color: #fff; font: 500 16px system-ui, sans-serif; cursor: pointer; }
+  .apple svg { width: 16px; height: 16px; fill: #fff; }
+  #button { display: flex; justify-content: center; }
+  a.back { display: none; margin-top: 18px; padding: 11px 18px; border-radius: 8px; background: #2f6fed; color: #fff;
+           text-decoration: none; font-weight: 600; }
+  .error { color: #d33; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Sign in to Edgewise</h1>
+  <p id="text">Your tasks and work log stay the same on your Mac, iPhone, Android phone and Windows PC.</p>
+  <div id="button"></div>
+  <a class="back" id="back" href="#">Return to Edgewise</a>
+</main>
+<script>
+// Filled in once: the Google web client ID (Firebase → Authentication → Google → Web SDK configuration)
+// and the Apple Services ID whose return URL is this page.
+const CONFIG = {
+  googleClientId: "753203181835-cg93o349msh5fc587h7ad2i1jmie4lk2.apps.googleusercontent.com",
+  appleServicesId: "",
+  page: "https://hasantunahan.github.io/edgewise-app/signin/",
+};
+
+const tr = (navigator.language || "").toLowerCase().startsWith("tr");
+const t = (en, trText) => tr ? trText : en;
+const params = new URLSearchParams(location.search);
+const provider = params.get("provider");
+const state = params.get("state") || "";
+const nonce = params.get("nonce") || "";
+const returnTo = params.get("return") || "";
+
+// Only the apps get the answer: a one-time address on the same PC (Windows) or the Edgewise app link (Android)
+const allowed = /^http:\/\/127\.0\.0\.1:\d{1,5}\/callback$/.test(returnTo) || returnTo === "edgewise-auth://signin";
+
+function show(title, text, isError) {
+  document.getElementById("title").textContent = title;
+  const p = document.getElementById("text");
+  p.textContent = text;
+  p.className = isError ? "error" : "";
+}
+
+function send(values) {
+  const url = returnTo + "?" + new URLSearchParams({ state, ...values }).toString();
+  const back = document.getElementById("back");
+  back.href = url;
+  back.textContent = t("Return to Edgewise", "Edgewise'a dön");
+  back.style.display = "inline-block";
+  document.getElementById("button").innerHTML = "";
+  if (values.error) show(t("Sign-in didn’t finish", "Giriş tamamlanmadı"), t("Go back to Edgewise and try again.", "Edgewise'a dönüp tekrar dene."), true);
+  else show(t("Almost there", "Neredeyse tamam"), t("Going back to Edgewise…", "Edgewise'a dönülüyor…"));
+  location.replace(url);
+}
+
+function load(src, ready) {
+  const script = document.createElement("script");
+  script.src = src;
+  script.onload = ready;
+  script.onerror = () => show(t("Sign-in didn’t open", "Giriş açılamadı"), t("Check the connection and try again.", "Bağlantını kontrol edip tekrar dene."), true);
+  document.head.appendChild(script);
+}
+
+function signInWithApple() {
+  const button = document.createElement("button");
+  button.className = "apple";
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+  button.append(t("Sign in with Apple", "Apple ile giriş yap"));
+  document.getElementById("button").appendChild(button);
+  load("https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js", () => {
+    AppleID.auth.init({ clientId: CONFIG.appleServicesId, scope: "email", redirectURI: CONFIG.page, state, nonce, usePopup: true });
+    button.onclick = async () => {
+      try {
+        const answer = await AppleID.auth.signIn();
+        const auth = answer.authorization || {};
+        if (auth.state !== state) return send({ error: "state" });
+        send({ id_token: auth.id_token, code: auth.code || "" });
+      } catch (e) {
+        const closed = e && (e.error === "popup_closed_by_user" || e.error === "user_cancelled_authorize");
+        send({ error: closed ? "cancelled" : String((e && e.error) || "apple") });
+      }
+    };
+  });
+}
+
+function signInWithGoogle() {
+  load("https://accounts.google.com/gsi/client", () => {
+    google.accounts.id.initialize({
+      client_id: CONFIG.googleClientId,
+      nonce,
+      ux_mode: "popup",
+      callback: (response) => response.credential ? send({ id_token: response.credential }) : send({ error: "google" }),
+    });
+    google.accounts.id.renderButton(document.getElementById("button"), {
+      theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width: 320,
+      locale: tr ? "tr" : "en",
+    });
+  });
+}
+
+document.documentElement.lang = tr ? "tr" : "en";
+show(t("Sign in to Edgewise", "Edgewise'a giriş yap"),
+     t("Your tasks and work log stay the same on your Mac, iPhone, Android phone and Windows PC.",
+       "Görevlerin ve iş günlüğün Mac'inde, iPhone'unda, Android telefonunda ve Windows bilgisayarında aynı kalır."));
+if (!allowed || !state || !nonce || !["apple", "google"].includes(provider)) {
+  show(t("Open this from Edgewise", "Bunu Edgewise'tan aç"),
+       t("This page signs you in from the Edgewise app on Android or Windows.", "Bu sayfa Android ya da Windows'taki Edgewise uygulamasından giriş içindir."), true);
+} else if ((provider === "apple" && !CONFIG.appleServicesId) || (provider === "google" && !CONFIG.googleClientId)) {
+  show(t("Not ready yet", "Henüz hazır değil"), t("This sign-in isn’t set up yet.", "Bu giriş henüz ayarlanmadı."), true);
+} else if (provider === "apple") {
+  signInWithApple();
+} else {
+  signInWithGoogle();
+}
+</script>
+</body>
+</html>
