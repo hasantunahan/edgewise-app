@@ -21,16 +21,26 @@
   <main class="doc">
     <a class="lang" href="../privacy.html">English</a>
     <h1>Edgewise Gizlilik Politikası</h1>
-<p>Yürürlük tarihi: 1 Aralık 2026</p>
-<p>Edgewise, Hasan Tunahan Ak ("biz") tarafından geliştirilen, Mac için bir yapılacaklar listesi ve iş günlüğüdür. Bu politika, Edgewise'ın bilgilerinle ne yaptığını açıklar. Kısaca: <strong>görevlerin ve iş günlüğün Mac'inde kalır. Hesap sistemi, verini saklayan sunucu, analiz, reklam ya da takip yoktur.</strong></p>
+<p>Yürürlük tarihi: 3 Aralık 2026</p>
+<p>Edgewise, Hasan Tunahan Ak ("biz") tarafından geliştirilen; Mac, iPhone, Android ve Windows için bir yapılacaklar listesi ve iş günlüğüdür. Bu politika, Edgewise'ın bilgilerinle ne yaptığını açıklar. Kısaca: <strong>görevlerin ve iş günlüğün cihazında kalır. İsteğe bağlı Edgewise hesabına giriş yaparsan, diğer cihazların da alabilsin diye o hesapta da tutulur. Analiz, reklam ya da takip yoktur.</strong></p>
 <h2>Edgewise neyi, nerede saklar</h2>
 <ul>
 <li><strong>Görevlerin, listelerin, projelerin ve iş günlüğün</strong> Mac'indeki bir dosyada saklanır (<code>~/Library/Application Support/MacTodos</code>). Edgewise son 14 günün günlük yedeklerini de aynı yerde tutar.</li>
 <li><strong>Ayarlar</strong> (ekran kenarı, kısayollar, dil gibi) Mac'indeki uygulama tercihlerinde saklanır.</li>
-<li>Bağladığın servislerin (Google ve Notion) <strong>giriş bilgileri</strong> Mac'indeki macOS Anahtar Zinciri'nde saklanır.</li>
+<li><strong>iPhone, Android ve Windows'ta</strong> aynı veri o cihazda uygulamanın kendi deposunda saklanır (Windows'ta <code>%APPDATA%\Edgewise</code> içinde).</li>
+<li>Edgewise hesabının ve bağladığın servislerin (Google ve Notion) <strong>giriş bilgileri</strong> Mac'inde macOS Anahtar Zinciri'nde, diğer cihazlarda uygulamanın kendi deposunda saklanır.</li>
 <li><strong>iCloud eşitlemeyi</strong> açarsan görevlerin ve iş günlüğün kendi özel iCloud veritabanında da saklanır, böylece diğer Mac'lerin onları okuyabilir. Bu veriyi Apple kendi gizlilik politikasına göre işler; biz göremeyiz.</li>
 </ul>
-<p>Bu verinin hiçbir kopyası bize gelmez. Edgewise'ı kaldırıp yukarıdaki klasörü silmek, verini Mac'inden tamamen kaldırır.</p>
+<p>Edgewise hesabına (aşağıda) giriş yapmadıkça bu verinin hiçbir kopyası bize gelmez. Edgewise'ı kaldırıp yukarıdaki klasörü silmek, verini Mac'inden tamamen kaldırır.</p>
+<h2>Edgewise hesabı (isteğe bağlı)</h2>
+<p>Edgewise'ı hesap olmadan kullanabilirsin. Giriş yaparsan görevlerin ve iş günlüğün, giriş yaptığın her cihazda aynı kalır.</p>
+<ul>
+<li><strong>Giriş.</strong> Apple ya da Google ile giriş yaparsın (Android ve Windows'ta yalnızca Google). Edgewise Apple ya da Google şifreni hiçbir zaman görmez. Android ve Windows'ta giriş, tarayıcında web sitemizdeki bir sayfayı açar; sayfa girişi doğrudan uygulamaya geri iletir ve hiçbir şey saklamaz.</li>
+<li><strong>Hesapta neler tutulur.</strong> E-posta adresin (Apple ile bu, Apple'ın senin için oluşturduğu gizli bir yönlendirme adresi olabilir), Apple'ın ya da Google'ın hesabına verdiği kimlik ve Google ile giriş yaptıysan Google sağlıyorsa adın ve profil fotoğrafın. Ayrıca görevlerin, listelerin, proje renklerin ve iş günlüğün; her biri son değiştiği zaman ve onu kaydeden cihazın türüyle (örneğin "mac" ya da "android") birlikte.</li>
+<li><strong>Nerede tutulur.</strong> Hesap, Google'ın Firebase hizmetinde (Firebase Authentication ve Cloud Firestore) çalışır. Google bu veriyi Firebase şartlarına göre bizim adımıza işler; veri şifreli iletilir ve kayıtlarını yalnızca giriş yapmış kendi hesabın okuyabilir ya da değiştirebilir.</li>
+<li><strong>Bu veriyle ne yaparız.</strong> Cihazlarını eşit tutmak dışında hiçbir şey. İçine bakmayız, analiz etmeyiz, satmayız, reklam ya da AI eğitimi için kullanmayız.</li>
+<li><strong>Çıkış ve silme.</strong> Çıkış yapınca o cihazdaki her şey yerinde kalır. Hesabı silmek (Mac'te Ayarlar → Hesaplar, diğer uygulamalarda Ayarlar) görevlerini ve iş günlüğünü sunucudan, ardından hesabın kendisini siler; Apple ile giriş yaptıysan Edgewise'ın Apple kimliğine erişimini de sonlandırır. Cihazlarındakiler, sen silene kadar yerinde kalır.</li>
+</ul>
 <h2>Bağlamayı seçtiğin servisler</h2>
 <p>Edgewise başka bir servisle yalnızca sen onu bağladıktan sonra ve yalnızca kendi verini eşitlemek için konuşur. Her birinin bağlantısını Ayarlar'dan istediğin zaman kesebilirsin.</p>
 <ul>
@@ -61,7 +71,7 @@
 </ul>
 <h2>Yapmadıklarımız</h2>
 <ul>
-<li>Edgewise'ın kendisi için hesap ya da üyelik yok.</li>
+<li>Hesap zorunlu değil: Edgewise hesabı isteğe bağlıdır ve her şey onsuz da çalışır.</li>
 <li>Hiçbir şekilde analiz, hata raporu toplama, reklam ya da takip yok.</li>
 <li>Bilgilerini satmayız ve paylaşmayız.</li>
 </ul>
